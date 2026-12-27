@@ -19,6 +19,9 @@ http.createServer(async (req, res) => {
   } else if (req.url === "/api/hello") {
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify({ customer: "Globex", message: "hello from the globex backend" }));
+  } else if (req.url === "/api/health" && req.method === "GET") {
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ ok: true }));
   } else {
     res.statusCode = 404;
     res.end();
