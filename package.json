@@ -1,0 +1,17 @@
+{
+  "name": "globex-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Made-up backend for the AI-Lab spike (Globex). No real data.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@testcontainers/postgresql": "^10.16.0"
+  }
+}

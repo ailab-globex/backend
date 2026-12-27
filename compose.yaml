@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: localdev-only
+      POSTGRES_DB: app
+  api:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: [".:/app"]
+    command: sh -c "npm install --no-audit --no-fund && npm start"
+    environment:
+      DATABASE_URL: postgres://postgres:localdev-only@db:5432/app
+      PORT: "3000"
+    ports: ["3000:3000"]
+    depends_on: [db]
